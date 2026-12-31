@@ -1,0 +1,319 @@
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url(assets/serif.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  src: url(assets/italic.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Monsieur La Doulaise';
+  src: url(assets/script.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(assets/inter.woff2);
+  font-display: swap;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { background: white; overflow-x: clip; }
+body {
+  --wine: #491c1c;
+  --ink: #240909;
+  --link: #544848;
+  --serif: 'Instrument Serif', serif;
+  --script: 'Monsieur La Doulaise', cursive;
+  position: relative;
+  min-height: 100vh;
+  padding: 60px 60px 24px;
+  font: 24px/1.2 Arial, sans-serif;
+  overflow-x: clip;
+}
+img { display: block; height: auto; object-fit: cover; }
+main, footer { max-width: 1080px; margin-inline: auto; }
+a { color: inherit; text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline 1px; text-underline-offset: .06em; }
+
+/* Fixed photographic layers. The signature sits under the screen blend. */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  background: center / cover no-repeat;
+}
+body::before {
+  z-index: -3;
+  top: -29px;
+  left: -171px;
+  width: max(1542px, 100% + 171px);
+  height: max(1028px, 100% + 29px);
+  background-image: url(assets/glass.jpg);
+}
+body::after {
+  z-index: -1;
+  top: -212px;
+  left: -320px;
+  right: -107px;
+  aspect-ratio: 1920 / 1281;
+  background-image: url(assets/grunge.jpg);
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(black, transparent);
+}
+.back {
+  display: block;
+  width: fit-content;
+  font: 56px/1.2 Inter, sans-serif;
+  color: var(--wine);
+  position: relative;
+  z-index: 1;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  padding: 3px;
+  color: var(--link);
+  font-size: 35px;
+  letter-spacing: -.1em;
+  line-height: .7;
+}
+.email { font: italic 1em/.7 var(--serif); color: var(--ink); }
+
+/* Home */
+.home { padding: 60px 61px 0; }
+.home main { max-width: none; text-align: right; }
+.home nav { font: 80px/.7 Arial, sans-serif; letter-spacing: -.1em; color: var(--link); }
+.home a { display: block; width: fit-content; margin-left: auto; }
+.home h1 {
+  display: flex;
+  justify-content: flex-end;
+  align-items: end;
+  height: 431px;
+  font: italic 96px/.8 var(--serif);
+  letter-spacing: -.05em;
+  color: var(--wine);
+}
+.signature {
+  position: absolute;
+  z-index: -2;
+  top: 52%;
+  left: -257px;
+  transform: translateY(-50%) rotate(-90deg);
+  white-space: nowrap;
+  color: #380707;
+  font: 150px/1.2 var(--script);
+  letter-spacing: -.04em;
+  filter: blur(1px);
+}
+.signature::after { content: "Khue Pham"; position: absolute; inset: 0; }
+
+/* About: double exposure behind the paper */
+.about main { height: 574px; }
+.still-life { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.tray, .tray::before, .paper, .about p {
+  position: absolute;
+  left: 50%;
+  top: 335px;
+  transform: translate(-50%, -50%) rotate(-4deg);
+}
+.tray, .tray::before {
+  width: 909px;
+  aspect-ratio: 612 / 428;
+  background: center / cover url(assets/tray.png);
+  filter: drop-shadow(0 1px 1px #000b);
+  mix-blend-mode: color-burn;
+}
+.tray::before { content: ""; top: 50%; width: 100%; }
+.paper {
+  width: 631px;
+  aspect-ratio: 1362 / 980;
+  background: center / cover url(assets/paper.png);
+  transform: translate(-50%, -50%) rotate(-7deg);
+  top: 331px;
+}
+.about p {
+  width: 460px;
+  top: 346px;
+  transform: translate(-50%, -50%);
+  color: var(--ink);
+  font: italic 32px/1 var(--serif);
+  letter-spacing: -.05em;
+  text-align: justify;
+}
+
+/* Work */
+.work main { padding-bottom: 24px; }
+.work header { display: flex; align-items: center; gap: 32px; height: 144px; }
+.work .back { align-self: start; }
+.work h1, .projects-title {
+  color: var(--wine);
+  font: 64px/1.2 Arial, sans-serif;
+  letter-spacing: -.07em;
+}
+.work :is(h1, .projects-title) span { font: 100px/1.2 var(--script); letter-spacing: -.07em; }
+.work h1 span:nth-child(2) { font-size: 1em; }
+.work section { display: flex; justify-content: space-around; align-items: start; }
+.work article { letter-spacing: -.04em; }
+.work article :is(h2,h3) {
+  font: italic 32px/1.2 var(--serif);
+  letter-spacing: normal;
+  color: var(--ink);
+}
+.work article + article { margin-top: 120px; }
+.work article:nth-child(3) { margin-top: 240px; }
+.experience article + article { display: flex; flex-direction: column; gap: 20px; }
+.experience article + article p, .projects article + article p { font-family: Inter, sans-serif; }
+.work article p a { color: var(--link); font-style: italic; text-decoration: underline; }
+.projects article:first-child .url { letter-spacing: normal; }
+.projects article:last-child h3 a { white-space: pre-wrap; }
+.screens { width: 300px; max-width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.screens img { width: 100%; }
+.projects-title { padding-block: 22px; }
+
+/* Creative: the captions and images share a single 1200 × 1274 canvas. */
+.creative { padding: 0; display: grid; align-content: center; }
+.creative::before { width: calc(100% + 342px); }
+.creative::after { height: 1086px; aspect-ratio: auto; }
+.creative main { position: relative; width: 1200px; max-width: 100%; aspect-ratio: 1200 / 1274; }
+.creative .back { position: absolute; top: 60px; left: 60px; }
+figure div, figcaption { position: absolute; }
+figure div { display: flex; }
+figcaption { font: 48px/1 var(--serif); letter-spacing: -.04em; color: var(--wine); }
+.fro div { top: 0; right: 0; }
+.fro img, .from img { width: 298px; height: 385px; }
+.fro img + img, .from img + img { margin-left: -1px; }
+.fro img:last-child { width: 308px; margin: 0; }
+.from div { top: 384px; left: 0; }
+.from img + img { margin-top: 1px; }
+.lamode div { bottom: 0; right: 0; }
+.lamode img { width: 304px; height: 503px; }
+.fro figcaption { top: 406px; left: 616px; }
+.from figcaption { bottom: 529px; left: 611px; }
+.lamode figcaption { bottom: 436px; left: 105px; }
+.creative footer { width: 100%; height: 120px; }
+
+/* Tablet */
+@media (width < 1200px) {
+  body { padding: 48px; }
+  .home { padding: 60px 60px 60px 24px; }
+  .signature { transform: rotate(-90deg); left: -245px; top: 258px; font-size: 140px; }
+  .home h1 { height: 300px; font-size: 65px; }
+
+  .about main { height: max(565px, 100vh - 48px); }
+  .tray { width: min(909px, 100% - 30px); top: 45%; }
+  .paper { width: min(631px, (100% - 96px) * .88); top: 45%; }
+  .about p { top: 46%; }
+
+  .work main { padding: 0; }
+  .work section { flex-direction: column; }
+  .work article + article, .work article:nth-child(3) { margin-top: 56px; }
+  .experience article + article { flex-direction: row; width: 100%; justify-content: space-between; }
+  .projects { padding-bottom: 56px; }
+
+  .creative { padding: 48px; }
+  .creative main, .creative footer { width: 714px; }
+  .creative .back { inset: 0 auto auto 0; }
+  .fro img + img, .from img + img { margin: 0; }
+  .fro img, .from img { width: 177px; height: 229px; }
+  .fro img:last-child { width: 183px; }
+  .from div { top: 45%; transform: translateY(-50%); }
+  .lamode img { width: 181px; height: 299px; }
+  figcaption { font-size: 28.56px; }
+  .fro figcaption { top: 244px; left: 365px; }
+  .from figcaption { bottom: 256px; left: 74px; }
+  .lamode figcaption { bottom: 310px; left: 365px; }
+  .creative footer { height: 79.34px; padding-inline: 2px; }
+}
+
+/* Phone */
+@media (width < 810px) {
+  body, .creative { padding: 32px 24px; }
+  body::after { top: auto; bottom: -223px; left: -790px; right: -447px; }
+  .back { font-size: 32px; }
+  footer { min-height: auto; font-size: min(24px, 6.2vw); }
+
+  .home { padding: 60px 24px; }
+  .home::before {
+    left: -973px;
+    top: -116px;
+    width: calc(100% + 1152px);
+    height: auto;
+    min-height: calc(100% + 116px);
+    aspect-ratio: 1920 / 1281;
+  }
+  .home h1 { height: 88px; }
+  .signature {
+    top: 128px;
+    left: 11%;
+    transform: translateX(-50%) rotate(-90deg);
+    width: 342px;
+    font-size: 72px;
+    color: #541d1d;
+    filter: blur(.5px);
+    overflow: clip;
+  }
+
+  .about { min-height: max(660px, 100svh); }
+  .about main { height: auto; }
+  .tray {
+    width: 526px;
+    height: 341px;
+    left: 50.51%;
+    top: 44.19%;
+    transform: translate(-50%, -50%) rotate(89deg);
+  }
+  .paper {
+    width: 426px;
+    height: 270px;
+    left: 47.44%;
+    top: 45%;
+    transform: translate(-50%, -50%) rotate(-95deg);
+  }
+  .about p { width: 193px; top: 45%; left: 51%; font-size: 22px; }
+  .about footer {
+    position: absolute;
+    top: 93%;
+    left: 49%;
+    transform: translate(-50%, -50%);
+    width: min(335px, 100% - 32px);
+    font-size: 20px;
+  }
+
+  .work main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 1722px;
+    font-size: 18px;
+  }
+  .work header { height: 81px; align-items: end; gap: 12px; }
+  .work .back { width: 39px; text-align: center; }
+  .work h1, .projects-title { font-size: min(40px, (100vw - 99px) / 7.26); }
+  .work :is(h1, .projects-title) span { font-size: 1.4em; }
+  .work article { width: 100%; }
+  .work article :is(h2,h3) { font-size: 24px; }
+  .work article + article, .work article:nth-child(3) { margin-top: 40px; }
+  .experience article + article { flex-direction: column; }
+  .projects-title { padding: 40px 0 0; }
+  .projects { padding-bottom: 40px; }
+  .projects .url { display: none; }
+  .projects h3 a { text-decoration: underline; }
+
+  .creative main, .creative footer { width: 100%; }
+  .creative main { aspect-ratio: auto; }
+  .creative .back, figure div, figcaption { position: static; }
+  figure, figcaption { margin-top: 20px; }
+  figcaption { font-size: 24px; }
+  .fro div { flex-wrap: wrap; }
+  .from div { transform: none; }
+  .lamode div { gap: 20px; }
+  .fro img, .fro img:last-child, .from img { width: 50%; height: auto; }
+  .lamode img { width: calc(50% - 10px); height: auto; }
+  .creative footer { height: 55px; padding: 17px 1px 0; }
+}

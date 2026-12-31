@@ -113,16 +113,17 @@ html.home-page, body.home {
   letter-spacing: -.05em;
   color: var(--wine);
 }
+/* The decorative signature may extend past the viewport on short screens. */
 .signature {
   position: absolute;
   z-index: -2;
   top: 50%;
-  left: .86em;
+  left: .61em;
   width: max-content;
   transform: translate(-50%, -50%) rotate(-90deg);
   white-space: nowrap;
   color: #380707;
-  font: 150px/1.2 var(--script);
+  font: clamp(180px, 22dvh, 260px)/1.2 var(--script);
   letter-spacing: -.04em;
   filter: blur(1px);
 }
@@ -217,7 +218,7 @@ figcaption { font: 48px/1 var(--serif); letter-spacing: -.04em; color: var(--win
 @media (width < 1200px) {
   body { padding: 48px; }
   .home { --name-area: 300px; padding-inline: 24px 60px; }
-  .signature { top: min(50%, 375px); font-size: 140px; }
+  .signature { font-size: clamp(168px, 21dvh, 215px); }
   .home h1 { font-size: min(65px, 16vw, 15dvh); }
 
   .about main { height: max(565px, 100vh - 48px); }
@@ -263,12 +264,11 @@ figcaption { font: 48px/1 var(--serif); letter-spacing: -.04em; color: var(--win
     aspect-ratio: 1920 / 1281;
   }
   .signature {
-    top: min(50%, 2.7em);
-    left: max(11%, .86em);
+    top: min(50%, 2.35em);
     z-index: 0;
     opacity: .48;
     pointer-events: none;
-    font-size: 72px;
+    font-size: clamp(80px, 25vw, 156px);
     color: #541d1d;
     filter: blur(.5px);
   }

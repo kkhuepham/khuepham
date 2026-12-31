@@ -86,28 +86,38 @@ footer {
 .email { font: italic 1em/.7 var(--serif); color: var(--ink); }
 
 /* Home */
-.home { padding: 60px 61px 0; }
-.home main { max-width: none; text-align: right; }
-.home nav { font: 80px/.7 Arial, sans-serif; letter-spacing: -.1em; color: var(--link); }
+/* Size the lettering and the gap below the menu to the visible viewport. */
+.home {
+  --name-area: 431px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: clip;
+  overscroll-behavior: none;
+  padding: min(60px, 10dvh) 61px min(32px, 6dvh);
+}
+.home main { max-width: none; height: 100%; display: flex; flex-direction: column; text-align: right; }
+.home nav { font: min(80px, 19vw, 17dvh)/.7 Arial, sans-serif; letter-spacing: -.1em; color: var(--link); }
 .home a { display: block; width: fit-content; margin-left: auto; }
 .home h1 {
   display: flex;
   justify-content: flex-end;
   align-items: end;
-  height: 431px;
-  font: italic 96px/.8 var(--serif);
+  height: var(--name-area);
+  font: italic min(96px, 15dvh)/.8 var(--serif);
   letter-spacing: -.05em;
   color: var(--wine);
 }
 .signature {
   position: absolute;
   z-index: -2;
-  top: 52%;
-  left: -257px;
-  transform: translateY(-50%) rotate(-90deg);
+  top: 50%;
+  left: .86em;
+  width: max-content;
+  transform: translate(-50%, -50%) rotate(-90deg);
   white-space: nowrap;
   color: #380707;
-  font: 150px/1.2 var(--script);
+  font: min(150px, 18dvh)/1.2 var(--script);
   letter-spacing: -.04em;
   filter: blur(1px);
 }
@@ -201,9 +211,9 @@ figcaption { font: 48px/1 var(--serif); letter-spacing: -.04em; color: var(--win
 /* Tablet */
 @media (width < 1200px) {
   body { padding: 48px; }
-  .home { padding: 60px 60px 60px 24px; }
-  .signature { transform: rotate(-90deg); left: -245px; top: 258px; font-size: 140px; }
-  .home h1 { height: 300px; font-size: 65px; }
+  .home { --name-area: 300px; padding-inline: 24px 60px; }
+  .signature { top: min(50%, 375px); font-size: min(140px, 18dvh); }
+  .home h1 { font-size: min(65px, 16vw, 15dvh); }
 
   .about main { height: max(565px, 100vh - 48px); }
   .tray { width: min(909px, 100% - 30px); top: 45%; }
@@ -238,7 +248,7 @@ figcaption { font: 48px/1 var(--serif); letter-spacing: -.04em; color: var(--win
   .back { font-size: 32px; }
   footer { min-height: auto; font-size: min(24px, 6.2vw); }
 
-  .home { padding: 60px 24px; }
+  .home { --name-area: 88px; padding-inline: 24px; }
   .home::before {
     left: -973px;
     top: -116px;
@@ -247,16 +257,15 @@ figcaption { font: 48px/1 var(--serif); letter-spacing: -.04em; color: var(--win
     min-height: calc(100% + 116px);
     aspect-ratio: 1920 / 1281;
   }
-  .home h1 { height: 88px; }
   .signature {
-    top: 128px;
-    left: 11%;
-    transform: translateX(-50%) rotate(-90deg);
-    width: 342px;
-    font-size: 72px;
+    top: min(50%, 2.7em);
+    left: max(11%, .86em);
+    z-index: 0;
+    opacity: .48;
+    pointer-events: none;
+    font-size: min(72px, 17vw, 18dvh);
     color: #541d1d;
     filter: blur(.5px);
-    overflow: clip;
   }
 
   .about { min-height: max(660px, 100svh); }

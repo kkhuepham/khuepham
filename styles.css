@@ -122,7 +122,7 @@ html.home-page, body.home {
   transform: translate(-50%, -50%) rotate(-90deg);
   white-space: nowrap;
   color: #380707;
-  font: min(150px, 18dvh)/1.2 var(--script);
+  font: 150px/1.2 var(--script);
   letter-spacing: -.04em;
   filter: blur(1px);
 }
@@ -217,7 +217,7 @@ figcaption { font: 48px/1 var(--serif); letter-spacing: -.04em; color: var(--win
 @media (width < 1200px) {
   body { padding: 48px; }
   .home { --name-area: 300px; padding-inline: 24px 60px; }
-  .signature { top: min(50%, 375px); font-size: min(140px, 18dvh); }
+  .signature { top: min(50%, 375px); font-size: 140px; }
   .home h1 { font-size: min(65px, 16vw, 15dvh); }
 
   .about main { height: max(565px, 100vh - 48px); }
@@ -268,7 +268,7 @@ figcaption { font: 48px/1 var(--serif); letter-spacing: -.04em; color: var(--win
     z-index: 0;
     opacity: .48;
     pointer-events: none;
-    font-size: min(72px, 17vw, 18dvh);
+    font-size: 72px;
     color: #541d1d;
     filter: blur(.5px);
   }
